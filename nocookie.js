@@ -5,6 +5,8 @@
 (() => {
   const STYLE_ID = "sl-nocookie";
 
+  // The cookie-banner/cookie-consent class matches must start a class name. A plain substring match
+  // hid x.com's whole page: its main container's Tailwind class contains --x-cookie-banner-clearance.
   const HIDE_CSS = `
     #cookie-banner, #cookie-notice, #cookie-consent, #cookie-popup,
     #cookiebanner, #cookienotice, #cookieconsent, #cookiepopup,
@@ -19,7 +21,8 @@
     .cky-consent-container, #cky-consent,
     .didomi-popup, #didomi-host, #didomi-notice,
     .sp-message-open, #sp_message_container_0,
-    [class*="cookie-banner"], [class*="cookie-consent"],
+    [class^="cookie-banner"], [class*=" cookie-banner"],
+    [class^="cookie-consent"], [class*=" cookie-consent"],
     [id*="cookie-banner"], [id*="cookie-consent"],
     [class*="CookieBanner"], [class*="CookieConsent"],
     .fc-consent-root, .fc-dialog-overlay, .fc-dialog,
