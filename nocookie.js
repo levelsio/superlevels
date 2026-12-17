@@ -5,8 +5,9 @@
 (() => {
   const STYLE_ID = "sl-nocookie";
 
-  // The cookie-banner/cookie-consent class matches must start a class name. A plain substring match
-  // hid x.com's whole page: its main container's Tailwind class contains --x-cookie-banner-clearance.
+  // Class matches on "cookie" and "consent" (here and in CLICK_SELECTORS) must start a class name.
+  // A plain substring match hid x.com's whole page: its main container's Tailwind class contains
+  // --x-cookie-banner-clearance.
   const HIDE_CSS = `
     #cookie-banner, #cookie-notice, #cookie-consent, #cookie-popup,
     #cookiebanner, #cookienotice, #cookieconsent, #cookiepopup,
@@ -114,8 +115,8 @@
     '[aria-label="Accept cookies" i]',
     '[aria-label="Allow all" i]',
     '[aria-label="Agree" i]',
-    '[aria-label="Close" i][class*="cookie" i]',
-    '[aria-label="Close" i][class*="consent" i]',
+    '[aria-label="Close" i]:is([class^="cookie" i], [class*=" cookie" i])',
+    '[aria-label="Close" i]:is([class^="consent" i], [class*=" consent" i])',
   ];
 
   function injectCSS() {
